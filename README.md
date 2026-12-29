@@ -3,12 +3,21 @@
 Mazes, themes, micromouse maps and experiments for [amazeing](https://github.com/amazeing-maze/amazeing), free to
 download, use and share.
 
-| Folder | Holds | File |
-|---|---|---|
-| [`mazes/`](mazes/) | Mazes, those built into the app included | `.maze` |
-| [`themes/`](themes/) | Colour themes | `.toml` |
-| [`mms/`](mms/) | Micromouse maps | `.txt` |
-| [`experiments/`](experiments/) | Guided experiments: a question, a maze and two solvers | `.exp` |
+<!-- gallery: start, written by cargo gallery -->
+
+| | Files | |
+|---|---:|---|
+| [Mazes](docs/mazes/README.md) | [31](mazes/) | Mazes of many cell shapes and sizes, `.maze` |
+| [Themes](docs/themes/README.md) | [21](themes/) | Colours for the maze and the window, `.toml` |
+| [Micromouse maps](docs/mms/README.md) | [1](mms/) | Text maps, as micromouse contests use them, `.txt` |
+| [Experiments](docs/experiments/README.md) | [8](experiments/) | A question, a maze and two solvers, `.exp` |
+
+<a href="docs/mazes/README.md"><img src="docs/mazes/images/medium-penrose-perfect-65x144.svg" alt="Mazes" height="150"></a>
+<a href="docs/themes/README.md"><img src="docs/themes/images/fjord.svg" alt="Themes" height="150"></a>
+<a href="docs/mms/README.md"><img src="docs/mms/images/loops-16x16.svg" alt="Micromouse maps" height="150"></a>
+<a href="docs/experiments/README.md"><img src="docs/experiments/images/longer-route.svg" alt="Experiments" height="150"></a>
+
+<!-- gallery: end -->
 
 ## Use a file
 
