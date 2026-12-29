@@ -33,15 +33,14 @@ themes and experiments only.
 
 All files are under the [GNU AGPL-3.0](LICENSE), as amazeing is: use, change and share them, also commercially. If you
 share a file or a changed version, keep it under the same licence and say what you changed.
-[`credits.toml`](credits.toml) names the author and source of each file.
 
 ## Contribute
 
-Open a pull request with your file in its folder and an entry at the end of `credits.toml`.
+Open a pull request with your file in its folder, and say in it where the file comes from.
 
-- Share your own work, or work whose licence allows sharing it under AGPL-3.0. Name the source. By contributing, you
+- Share your own work, or work whose licence allows sharing it under AGPL-3.0: then name its author. By contributing, you
   agree that your file is released under the [AGPL-3.0](LICENSE).
 - Names in lowercase with hyphens. Mazes: `shape-kind-ROWSxCOLS.maze`, such as `hexagon-perfect-250x350.maze`.
 - Open the file in amazeing first, to see that it works.
-- Files marked `bundled` in `credits.toml` are copies from the app. Propose changes to those in the
+- The files built into the app are copies here. Propose changes to those in the
   [app's repository](https://github.com/amazeing-maze/amazeing).
