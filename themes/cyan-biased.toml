@@ -1,0 +1,26 @@
+[metadata]
+name = "cyan_biased"
+category = "single_hue"
+
+[colors]
+color_bg = 0x060d0d
+color_block = 0x152525
+color_open = 0xc7e4e4
+color_visiting = 0x06a2a5
+color_visiting_peak = 0x3f6d6e
+color_path = 0x024244
+color_source = 0x818282
+color_destination = 0x042525
+color_traversed = 0x77c0c1
+color_perimeter = 0x86a1a1
+color_mud = 0x6bccce
+color_water = 0x1d8b8d
+color_heat_low = 0x0e787a
+color_heat_high = 0xc6feff
+color_snake_head = 0x13797b
+color_snake_body = 0x37a3a6
+color_snake_tail = 0x495656
+color_food = 0x7b7f7f
+color_mouse_coat = 0x202323
+color_mouse_accent = 0xb2e2e3
+color_mouse_tail = 0x106163

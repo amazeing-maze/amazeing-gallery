@@ -1,0 +1,75 @@
+# A guided experiment. How this file works: "Adding an experiment" in docs/development/README.md.
+
+# The start and the goal, as row and column.
+start = [7, 2]
+goal = [2, 24]
+# The two solvers raced: 1 and 2 in the texts.
+solvers = ["dfs", "bfs"]
+answer = "no"
+# Steps a second it is watched at.
+speed = 20
+# The numbers compared: steps, cost, visited.
+show = ["steps", "visited"]
+# A maze file: 0 wall, 1 open, 2 mud, 3 water.
+maze = """
+hexagon
+ 0  1  1  0  0  0  1  1  1  0  1  1  1  0  0  1  1  1  1  1  0  1  1  1  1  1  0
+ 1  0  1  1  1  1  0  1  1  1  0  0  1  1  1  1  0  0  0  1  1  1  0  1  0  1  0
+ 1  0  0  0  0  0  0  1  0  0  0  0  1  0  0  0  1  0  1  0  1  1  1  0  1  0  1
+ 1  1  1  1  1  1  1  0  1  1  1  1  0  1  1  0  1  1  0  0  1  0  1  1  0  0  1
+ 1  0  0  0  1  1  0  1  1  0  0  1  1  0  0  1  1  0  1  1  0  1  0  0  0  0  1
+ 1  1  1  0  0  0  0  0  1  1  0  0  1  0  0  0  0  1  0  1  0  1  0  0  1  1  0
+ 1  0  0  0  1  1  1  1  0  0  1  1  0  0  1  1  0  1  0  0  1  0  1  0  1  0  1
+ 0  1  1  1  0  0  0  1  1  1  0  1  1  1  0  1  0  1  1  0  0  1  0  1  0  0  1
+ 0  1  0  0  0  0  0  1  0  1  0  0  1  0  0  1  0  1  0  1  1  0  1  0  1  0  1
+ 1  0  1  1  1  1  0  1  1  0  1  1  0  0  1  0  1  0  1  0  0  1  0  1  0  1  0
+ 1  0  0  1  0  0  1  0  1  1  1  0  1  0  1  0  1  0  0  1  0  1  1  0  1  0  1
+ 1  0  1  0  1  1  0  1  1  0  0  1  0  0  1  0  1  0  1  0  0  1  1  1  0  0  1
+ 1  0  1  0  1  0  1  0  0  1  0  1  1  0  0  1  1  1  0  1  1  0  0  0  0  1  1
+ 1  1  0  0  1  1  1  1  0  0  1  0  1  0  0  0  0  1  1  0  1  1  0  1  1  0  0
+ 1  0  1  1  0  1  1  0  1  1  1  0  0  1  1  1  1  1  0  1  1  0  1  1  0  1  1
+"""
+
+[text.English]
+question = "Does DFS find the shortest route?"
+about = "DFS and BFS, a hexagon maze with loops"
+why = [
+    "DFS follows one path as far as it goes, then backs up. It stops at the first route it finds: {steps1} steps.",
+    "BFS spreads out one step at a time, so it reaches the goal by a shortest route: {steps2} steps.",
+    "DFS visited {visited1} cells and BFS {visited2}. Less searching, but {more_steps} more steps to walk.",
+]
+rule = "DFS: any route. BFS: fewest steps."
+next = "Move the goal and race again. Does DFS ever match BFS?"
+
+[text.Bangla]
+question = "DFS কি সবচেয়ে ছোট পথ খুঁজে পায়?"
+about = "DFS ও BFS, লুপওয়ালা ষড়ভুজ গোলকধাঁধা"
+why = [
+    "DFS একটি পথ ধরে যত দূর পারে যায়, তারপর পিছিয়ে আসে। প্রথম যে পথ পায় সেখানেই থামে: ধাপ {steps1}।",
+    "BFS এক ধাপ করে সব দিকে ছড়ায়, তাই সবচেয়ে ছোট পথেই লক্ষ্যে পৌঁছায়: ধাপ {steps2}।",
+    "DFS ঘর দেখেছে {visited1}, BFS {visited2}। খোঁজা কম, কিন্তু হাঁটতে {more_steps} ধাপ বেশি।",
+]
+rule = "DFS: যেকোনো একটি পথ। BFS: সবচেয়ে কম ধাপ।"
+next = "লক্ষ্য সরিয়ে আবার দৌড় দেখুন। DFS কি কখনো BFS-এর সমান হয়?"
+
+[text.Chittagonian]
+question = "DFS কি বেয়াকত্তুন ছোড পথ খুঁজি পায়?"
+about = "DFS আর BFS, লুপওয়ালা ষড়ভুজ গোলকধাঁধা"
+why = [
+    "DFS এক্কান পথ ধরি যত দূর পারে যায়, তার পর পিছে আইয়ে। পইলা যে পথ পায় হিয়ানত থামে: ধাপ {steps1}।",
+    "BFS এক ধাপ গরি বেয়াক মিক্কা ছড়ায়, তাই বেয়াকত্তুন ছোড পথে লক্ষ্যত পৌঁছে: ধাপ {steps2}।",
+    "DFS ঘর চাইয়ে {visited1}, BFS {visited2}। খোঁজা কম, কিন্তু আঁটিতে {more_steps} ধাপ বেশি।",
+]
+rule = "DFS: যেকোনো এক্কান পথ। BFS: বেয়াকত্তুন কম ধাপ।"
+next = "লক্ষ্য সরাই আবার দৌড় চান। DFS কি কনোদিন BFS-অর সমান অয়?"
+
+[text.Sylheti]
+question = "DFS কিতা হকলর চাইতে ছোটো ফথ ফায়?"
+about = "DFS আর BFS, লুপওয়ালা ষড়ভুজ গোলকধাঁধা"
+why = [
+    "DFS একটা ফথ ধরিয়া যত দূর ফারে যায়, তার বাদে ফিছে আয়। পয়লা যে ফথ ফায় হনো থামে: ধাপ {steps1}।",
+    "BFS এক ধাপ করিয়া হকল দিকে ছড়ায়, অউ লাগি হকলর চাইতে ছোটো ফথে লক্ষ্যত ফৌঁছে: ধাপ {steps2}।",
+    "DFS ঘর দেখছে {visited1}, BFS {visited2}। বিসরানি কম, কিন্তু আটতে {more_steps} ধাপ বেশি।",
+]
+rule = "DFS: যেকোনো একটা ফথ। BFS: হকলর চাইতে কম ধাপ।"
+next = "লক্ষ্য সরাইয়া আবার দৌড় দেখইন। DFS কিতা কুনো সময় BFS-র সমান অয়?"

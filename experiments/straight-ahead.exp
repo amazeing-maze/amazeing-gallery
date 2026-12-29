@@ -1,0 +1,77 @@
+# A guided experiment. How this file works: "Adding an experiment" in docs/development/README.md.
+
+# The start and the goal, as row and column.
+start = [8, 2]
+goal = [8, 30]
+# The two solvers raced: 1 and 2 in the texts.
+solvers = ["greedy-best-first", "a-star"]
+answer = "no"
+# Steps a second it is watched at.
+speed = 14
+# The numbers compared: steps, cost, visited.
+show = ["steps", "cost", "visited"]
+# A maze file: 0 wall, 1 open, 2 mud, 3 water.
+maze = """
+square
+ 1  1  1  1  1  1  1  1  0  1  1  1  1  1  1  1  1  1  1  0  1  1  0  1  1  1  1  1  1  1  1  1  1
+ 1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  1  1  1  1  0  1  1  1  1  1  0  1  1  0  1  1
+ 0  1  1  1  1  1  1  1  1  1  1  1  1  0  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 1  1  1  1  1  1  1  1  0  1  1  1  0  1  0  0  2  1  0  1  0  1  1  1  1  1  1  1  1  0  1  1  1
+ 1  1  0  1  0  1  1  1  1  1  1  1  1  2  0  2  2  2  2  0  2  2  1  1  1  1  0  1  1  1  1  1  1
+ 1  1  0  1  1  1  1  1  1  1  1  1  0  2  3  3  3  3  0  3  2  2  2  2  0  1  1  1  0  1  1  1  1
+ 1  1  1  1  1  1  1  1  0  0  1  0  2  0  3  3  3  3  3  3  3  3  3  0  1  1  1  1  1  1  1  1  1
+ 0  1  1  1  1  1  1  1  1  1  2  2  3  3  3  3  0  3  3  3  3  3  3  2  1  1  1  0  1  1  1  1  1
+ 1  1  1  1  1  1  1  1  1  1  1  2  3  3  3  3  3  3  3  3  3  3  3  2  2  1  1  1  1  1  1  1  1
+ 1  1  1  1  1  1  1  1  1  1  2  2  0  3  0  3  3  3  3  3  3  3  3  2  2  1  1  1  1  1  1  0  1
+ 1  1  1  1  1  0  1  1  1  1  1  2  0  3  3  3  0  3  3  3  3  3  2  2  1  1  1  0  1  1  1  1  1
+ 1  1  1  1  1  1  1  1  1  0  0  2  2  2  3  3  3  3  3  3  2  0  2  2  1  1  1  1  1  1  1  0  1
+ 1  1  1  1  1  1  1  0  1  1  1  1  1  2  2  0  2  3  2  2  2  2  1  1  1  1  1  1  1  1  1  1  0
+ 1  1  1  1  1  1  1  1  1  1  1  1  1  0  1  1  2  1  2  2  1  1  1  1  1  0  1  1  1  1  1  1  1
+ 0  1  1  1  1  1  0  1  1  1  1  1  1  1  1  1  1  1  0  1  1  1  1  0  1  1  1  1  0  1  1  1  0
+ 1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  1  1  1  1  1  1  1  1  0  1  1  0  1  1  1  0  0  1
+ 1  1  1  1  1  1  1  1  1  1  0  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+"""
+
+[text.English]
+question = "Is heading straight for the goal the best plan?"
+about = "Greedy Best First and A Star, a lake in the way"
+why = [
+    "Greedy Best First always tries the cell that looks closest to the goal. It waded through the lake: {steps1} steps, cost {cost1}.",
+    "A Star also counts what the way there has cost. It went around the lake: {steps2} steps, cost {cost2}.",
+    "A Star visited {visited2} cells, Greedy Best First {visited1}. The extra searching made the route {cheaper} cheaper.",
+]
+rule = "Greedy Best First: any route, often quickly. A Star: a cheapest route."
+next = "Is straight ahead as good without the mud and water?"
+
+[text.Bangla]
+question = "সোজা লক্ষ্যের দিকে যাওয়াই কি সবচেয়ে ভালো?"
+about = "Greedy Best First ও A Star, পথে একটি হ্রদ"
+why = [
+    "Greedy Best First সব সময় সেই ঘর আগে দেখে যেটি লক্ষ্যের সবচেয়ে কাছে মনে হয়। সে হ্রদের ভেতর দিয়ে গেছে: ধাপ {steps1}, খরচ {cost1}।",
+    "A Star সেই ঘর পর্যন্ত আসার খরচও হিসাব করে। সে হ্রদ ঘুরে গেছে: ধাপ {steps2}, খরচ {cost2}।",
+    "A Star ঘর দেখেছে {visited2}, Greedy Best First {visited1}। বেশি খোঁজায় পথের খরচ {cheaper} কমেছে।",
+]
+rule = "Greedy Best First: যেকোনো একটি পথ, প্রায়ই তাড়াতাড়ি। A Star: সবচেয়ে সস্তা পথ।"
+next = "কাদা ও পানি না থাকলে কি সোজা পথ সমান ভালো?"
+
+[text.Chittagonian]
+question = "সোজা লক্ষ্যর মিক্কা যনই কি বেয়াকত্তুন গম?"
+about = "Greedy Best First আর A Star, পথত এক্কান হ্রদ"
+why = [
+    "Greedy Best First বেয়াক সময় হেই ঘর আগে চায় যিয়ান লক্ষ্যর বেয়াকত্তুন কাছে লাগে। ইতে হ্রদর ভুতুর দি গেইয়ে: ধাপ {steps1}, খরচ {cost1}।",
+    "A Star হেই ঘরত আইবার খরচও হিসাব গরে। ইতে হ্রদ ঘুরি গেইয়ে: ধাপ {steps2}, খরচ {cost2}।",
+    "A Star ঘর চাইয়ে {visited2}, Greedy Best First {visited1}। বেশি খোঁজাত পথর খরচ {cheaper} কইম্মে।",
+]
+rule = "Greedy Best First: যেকোনো এক্কান পথ, বেশির ভাগ তাড়াতাড়ি। A Star: বেয়াকত্তুন সস্তা পথ।"
+next = "হাদা আর পানি ন থাইলে কি সোজা পথ সমান গম?"
+
+[text.Sylheti]
+question = "হুজা লক্ষ্যর দিকে যাওয়াউ কিতা হকলর চাইতে ভালা?"
+about = "Greedy Best First আর A Star, ফথো একটা হ্রদ"
+why = [
+    "Greedy Best First হকল সময় হউ ঘর আগে দেখে যেটা লক্ষ্যর হকলর চাইতে কাছে লাগে। হে হ্রদর ভিতর দিয়া গেছে: ধাপ {steps1}, খরচ {cost1}।",
+    "A Star হউ ঘরো আওয়ার খরচও হিসাব করে। হে হ্রদ ঘুরিয়া গেছে: ধাপ {steps2}, খরচ {cost2}।",
+    "A Star ঘর দেখছে {visited2}, Greedy Best First {visited1}। বেশি বিসরানিয়ে ফথর খরচ {cheaper} কমছে।",
+]
+rule = "Greedy Best First: যেকোনো একটা ফথ, বেশির ভাগ জলদি। A Star: হকলর চাইতে সস্তা ফথ।"
+next = "ফেক আর ফানি না থাকলে কিতা হুজা ফথ হমান ভালা?"

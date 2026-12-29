@@ -1,0 +1,71 @@
+# A guided experiment. How this file works: "Adding an experiment" in docs/development/README.md.
+
+# The start and the goal, as row and column.
+start = [4, 1]
+goal = [5, 17]
+# The two solvers raced: 1 and 2 in the texts.
+solvers = ["bfs", "dijkstra"]
+answer = "yes"
+# Steps a second it is watched at.
+speed = 12
+# The numbers compared: steps, cost, visited.
+show = ["steps", "cost"]
+# A maze file: 0 wall, 1 open, 2 mud, 3 water.
+maze = """
+square
+ 1  1  1  1  1  0  1  0  1  0  1  0  1  1  0  1  1  1  1
+ 1  0  0  0  1  1  1  1  1  1  1  1  0  1  0  1  0  1  1
+ 0  1  1  1  0  0  1  0  1  0  0  1  1  1  0  1  0  1  1
+ 0  1  0  1  1  1  0  1  2  0  2  0  0  1  0  1  1  0  1
+ 1  1  1  0  0  1  1  2  2  2  2  2  2  0  1  1  0  1  1
+ 1  0  0  1  1  1  0  0  2  2  0  0  2  0  0  1  0  1  0
+ 1  0  1  1  0  0  1  2  2  0  2  0  2  2  1  1  0  1  1
+ 1  0  1  0  1  1  1  0  2  2  2  2  0  0  0  1  1  1  0
+ 1  0  0  0  0  1  0  1  1  1  1  0  1  1  1  0  0  1  1
+ 1  1  1  0  1  1  1  1  1  0  1  0  1  0  1  1  1  1  0
+ 1  0  1  1  1  0  1  0  1  0  1  1  1  1  0  1  0  1  1
+"""
+
+[text.English]
+question = "Can a longer route be cheaper?"
+about = "BFS and Dijkstra, mud in the middle"
+why = [
+    "BFS counts steps and ignores the ground. It took the short way, through the mud: {steps1} steps, cost {cost1}.",
+    "Dijkstra adds up the cost of every cell it enters. It went around the mud: {steps2} steps, cost {cost2}.",
+    "{more_steps} more steps, but {cheaper} cheaper. Shortest and cheapest are different questions.",
+]
+rule = "BFS: fewest steps. Dijkstra: lowest cost."
+next = "Is the detour still worth it without the mud?"
+
+[text.Bangla]
+question = "লম্বা পথ কি সস্তা হতে পারে?"
+about = "BFS ও Dijkstra, মাঝখানে কাদা"
+why = [
+    "BFS ধাপ গোনে, জমি দেখে না। সে কাদার ভেতর দিয়ে ছোট পথে গেছে: ধাপ {steps1}, খরচ {cost1}।",
+    "Dijkstra যে ঘরেই ঢোকে তার খরচ যোগ করে। সে কাদা ঘুরে গেছে: ধাপ {steps2}, খরচ {cost2}।",
+    "{more_steps} ধাপ বেশি, কিন্তু খরচ {cheaper} কম। সবচেয়ে ছোট আর সবচেয়ে সস্তা আলাদা প্রশ্ন।",
+]
+rule = "BFS: সবচেয়ে কম ধাপ। Dijkstra: সবচেয়ে কম খরচ।"
+next = "কাদা না থাকলেও কি ঘুরপথ লাভের?"
+
+[text.Chittagonian]
+question = "লাম্বা পথ কি সস্তা অইত পারে?"
+about = "BFS আর Dijkstra, মাঝখানে হাদা"
+why = [
+    "BFS ধাপ গনে, মাডি ন চায়। ইতে হাদার ভুতুর দি ছোড পথে গেইয়ে: ধাপ {steps1}, খরচ {cost1}।",
+    "Dijkstra যে ঘরত ঢুকে তার খরচ যোগ গরে। ইতে হাদা ঘুরি গেইয়ে: ধাপ {steps2}, খরচ {cost2}।",
+    "{more_steps} ধাপ বেশি, কিন্তু খরচ {cheaper} কম। বেয়াকত্তুন ছোড আর বেয়াকত্তুন সস্তা আলাদা প্রশ্ন।",
+]
+rule = "BFS: বেয়াকত্তুন কম ধাপ। Dijkstra: বেয়াকত্তুন কম খরচ।"
+next = "হাদা ন থাইলেও কি ঘুরি যন লাভর?"
+
+[text.Sylheti]
+question = "লাম্বা ফথ কিতা সস্তা অইতো ফারে?"
+about = "BFS আর Dijkstra, মাঝখানো ফেক"
+why = [
+    "BFS ধাপ গনে, মাটি দেখে না। হে ফেকর ভিতর দিয়া ছোটো ফথে গেছে: ধাপ {steps1}, খরচ {cost1}।",
+    "Dijkstra যে ঘরো ঢুকে তার খরচ যোগ করে। হে ফেক ঘুরিয়া গেছে: ধাপ {steps2}, খরচ {cost2}।",
+    "{more_steps} ধাপ বেশি, কিন্তু খরচ {cheaper} কম। হকলর চাইতে ছোটো আর হকলর চাইতে সস্তা আলাদা প্রশ্ন।",
+]
+rule = "BFS: হকলর চাইতে কম ধাপ। Dijkstra: হকলর চাইতে কম খরচ।"
+next = "ফেক না থাকলেও কিতা ঘুরিয়া যাওয়া লাভর?"

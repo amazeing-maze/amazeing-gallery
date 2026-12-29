@@ -1,0 +1,372 @@
+# Who to credit for each file. Yours goes at the end:
+#
+# [[file]]
+# path = "themes/my-theme.toml"
+# author = "The name to credit"
+# source = "Where it comes from: a link, or \"own work\""
+# changes = "What you changed, only if it is based on another work"
+
+# bundled: start, written by sync-bundled.sh
+# From amazeing 1e2e997.
+
+[[file]]
+path = "mazes/demo-hexagon-strip-5x60.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/demo-square-corridors-41x41.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/demo-square-ring-5x5.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/demo-square-spiral-10x10.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/large-cairo-braided-120x175.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/large-cairo-perfect-90x145.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/large-hexagon-perfect-135x135.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/large-square-perfect-110x180.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-cairo-perfect-75x75.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-circular-braided-46x192.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-circular-perfect-46x192.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-floret-pentagonal-perfect-75x75.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-hexagon-braided-49x79.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-hexagon-perfect-50x70.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-octagon-square-perfect-81x41.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-penrose-perfect-65x144.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-snub-square-perfect-65x65.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-square-braided-71x71.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-square-perfect-55x90.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-square-terrain-71x71.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-triangle-braided-89x45.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-triangle-perfect-89x45.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-voronoi-braided-75x75.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/medium-voronoi-perfect-75x75.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/small-square-loops-31x31.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "mazes/small-square-perfect-15x21.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/blue-biased.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/contrast-ember.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/contrast-neon.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/cyan-biased.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/ember-night.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/fjord.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/grayscale.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/green-biased.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/high-contrast.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/ink-night.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/linen-day.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/ocean-night.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/paper-day.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/parchment-night.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/pink-biased.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/purple-biased.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/red-biased.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/safe-night.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/slate-ink.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/twilight-aurora.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "themes/yellow-biased.toml"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "experiments/both-ends.exp"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "experiments/dead-ends.exp"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "experiments/first-route.exp"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "experiments/good-estimate.exp"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "experiments/in-a-hurry.exp"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "experiments/longer-route.exp"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "experiments/other-hand.exp"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+[[file]]
+path = "experiments/straight-ahead.exp"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+bundled = true
+
+# bundled: end
+
+[[file]]
+path = "mazes/cairo-perfect-240x350.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+
+[[file]]
+path = "mazes/hexagon-perfect-250x350.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+
+[[file]]
+path = "mazes/hexagon-perfect-300x500.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+
+[[file]]
+path = "mazes/square-perfect-150x250.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+
+[[file]]
+path = "mazes/square-perfect-175x285.maze"
+author = "indrajit"
+source = "https://github.com/amazeing-maze/amazeing"
+
+[[file]]
+path = "mms/loops-16x16.txt"
+author = "indrajit"
+source = "own work"

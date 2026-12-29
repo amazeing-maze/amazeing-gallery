@@ -1,0 +1,85 @@
+# A guided experiment. How this file works: "Adding an experiment" in docs/development/README.md.
+
+# The start and the goal, as row and column.
+start = [16, 12]
+goal = [14, 24]
+# The two solvers raced: 1 and 2 in the texts.
+solvers = ["bfs", "bidirectional-bfs"]
+answer = "yes"
+# Steps a second it is watched at.
+speed = 30
+# The numbers compared: steps, cost, visited.
+show = ["steps", "visited"]
+# A maze file: 0 wall, 1 open, 2 mud, 3 water.
+maze = """
+triangle
+ 1  1  0  1  0  0  1  1  0  1  1  0  1  1  0  1  0  0  1  1  1  0  1  1  1  1  1  0  1  1  0  1  0  1  0  1  1
+ 1  1  1  1  1  1  1  1  1  0  1  1  1  1  1  1  1  1  0  1  1  1  1  0  1  1  0  0  1  1  1  1  1  1  1  1  1
+ 0  1  0  1  1  1  1  0  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  1  1  1  1  0  1  0  1  1  0  1  1
+ 1  1  1  1  1  1  1  1  1  1  0  1  0  1  1  0  1  0  1  1  1  1  1  1  1  1  1  0  1  1  1  0  1  0  1  1  0
+ 1  1  1  0  0  0  1  1  1  0  1  1  1  1  1  1  0  0  1  0  1  1  0  0  1  1  0  1  1  1  1  1  1  0  0  1  0
+ 1  0  1  1  1  0  1  1  1  1  1  0  1  0  1  1  1  1  1  1  0  1  1  1  1  0  1  1  0  1  1  0  1  1  0  1  1
+ 0  1  1  1  1  1  1  1  1  1  1  1  0  0  1  1  1  0  1  1  1  0  1  1  0  1  1  0  1  0  0  1  1  1  1  1  1
+ 1  0  1  1  1  1  1  1  1  1  0  1  1  1  1  1  1  1  1  1  1  0  1  0  0  1  0  1  1  1  1  1  0  1  0  1  1
+ 1  1  1  1  0  0  0  1  1  1  1  1  0  1  1  1  1  1  1  1  0  1  1  1  1  1  0  1  1  1  1  1  1  1  1  1  1
+ 1  1  0  1  1  0  1  0  0  0  1  1  1  1  1  1  0  1  1  1  1  1  1  1  0  1  1  1  0  0  1  1  1  1  1  1  1
+ 1  1  0  1  1  0  0  1  1  1  1  1  1  0  0  1  1  1  1  1  1  0  0  1  0  1  0  1  1  1  1  1  1  1  0  0  1
+ 1  1  1  0  0  1  1  1  1  1  0  0  1  0  1  1  0  1  1  0  1  0  1  1  1  1  1  1  1  0  1  1  1  0  0  1  1
+ 1  1  0  1  1  1  1  1  0  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  1  1  1  1  1  1  1  1  1
+ 1  1  1  1  1  1  1  0  1  1  1  1  1  0  1  1  1  1  0  1  1  1  1  1  1  0  0  1  0  1  1  1  1  1  1  1  1
+ 0  0  1  0  1  1  1  1  0  1  0  1  1  1  0  1  1  1  1  1  1  0  1  0  1  0  1  1  1  1  1  1  1  1  0  1  1
+ 0  1  1  1  1  1  1  1  1  1  1  1  0  1  1  1  0  1  1  0  0  1  1  1  1  1  1  1  1  1  0  1  0  1  1  1  0
+ 0  1  1  1  1  1  0  1  0  1  0  0  1  1  1  1  1  1  0  1  1  0  0  0  0  1  0  0  1  1  1  1  1  1  1  1  1
+ 1  1  1  1  0  1  1  1  1  1  1  1  1  1  1  0  1  1  1  0  1  1  1  1  0  1  1  1  0  1  1  1  0  0  1  1  1
+ 1  1  1  1  1  0  0  1  0  0  1  0  0  1  1  1  1  1  1  1  1  1  1  1  1  0  1  1  0  1  1  0  1  0  1  0  1
+ 1  1  1  1  1  0  1  1  1  1  0  1  0  1  1  1  0  0  1  1  1  0  1  1  0  1  1  1  1  1  1  1  1  1  1  1  1
+ 1  0  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  1  1  0  1  1  0  1  1  1  0  1  0  1  1  1  1  0  1  1  1
+ 1  1  1  1  1  0  1  0  0  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  1  1  1  0  0  1
+ 0  1  0  1  1  1  1  1  1  0  1  1  1  1  1  1  0  1  1  1  0  1  1  1  0  1  1  0  1  1  1  1  1  0  1  1  1
+ 1  1  1  1  1  0  1  1  1  1  1  0  1  1  1  1  1  1  1  1  1  1  1  0  1  1  1  1  1  0  1  1  0  1  1  1  1
+ 0  1  1  1  1  0  1  1  1  1  1  0  1  0  1  1  1  1  0  1  1  1  1  0  1  1  1  1  1  0  1  1  0  1  1  1  1
+"""
+
+[text.English]
+question = "Is it quicker to search from both ends?"
+about = "BFS and Bidirectional BFS, a triangle maze with loops"
+why = [
+    "BFS spreads out from the start alone. It visited {visited1} cells before it reached the goal.",
+    "Bidirectional BFS spreads from the start and from the goal, and stops where the two meet. It visited {visited2}.",
+    "Both routes take {steps1} steps. Each half only had to go part of the way, so neither spread as wide.",
+]
+rule = "Both find a route of fewest steps. From both ends usually visits fewer cells."
+next = "Move the goal into a far corner. Does searching from both ends still save as much?"
+
+[text.Bangla]
+question = "দুই মাথা থেকে খুঁজলে কি তাড়াতাড়ি হয়?"
+about = "BFS ও Bidirectional BFS, লুপওয়ালা ত্রিভুজ গোলকধাঁধা"
+why = [
+    "BFS শুধু শুরু থেকে ছড়ায়। লক্ষ্যে পৌঁছানোর আগে সে ঘর দেখেছে {visited1}।",
+    "Bidirectional BFS শুরু আর লক্ষ্য দুই দিক থেকেই ছড়ায়, আর যেখানে দুটি মেলে সেখানে থামে। সে দেখেছে {visited2}।",
+    "দুটি পথেই ধাপ {steps1}। প্রতিটি দিককে কেবল কিছুটা পথ যেতে হয়েছে, তাই কোনোটিই বেশি ছড়ায়নি।",
+]
+rule = "দুজনেই সবচেয়ে কম ধাপের পথ পায়। দুই মাথা থেকে খুঁজলে সাধারণত কম ঘর দেখতে হয়।"
+next = "লক্ষ্যটি দূরের এক কোণে সরান। দুই মাথা থেকে খুঁজলে কি তখনও এত লাভ হয়?"
+
+[text.Chittagonian]
+question = "দুই মাথা তুন খুঁজিলে কি তাড়াতাড়ি অয়?"
+about = "BFS আর Bidirectional BFS, লুপওয়ালা ত্রিভুজ গোলকধাঁধা"
+why = [
+    "BFS খালি শুরু তুন ছড়ায়। লক্ষ্যত পৌঁছনর আগে ইতে ঘর চাইয়ে {visited1}।",
+    "Bidirectional BFS শুরু আর লক্ষ্য দুই মিক্কা তুন ছড়ায়, আর যিয়ানত দুইয়ান মিলে হিয়ানত থামে। ইতে চাইয়ে {visited2}।",
+    "দুইয়ান পথত ধাপ {steps1}। পত্তি মিক্কা খালি কিছু পথ যন পইজ্জে, তাই কোনোগান বেশি ন ছড়ায়।",
+]
+rule = "দুইজনে বেয়াকত্তুন কম ধাপর পথ পায়। দুই মাথা তুন খুঁজিলে বেশির ভাগ সময় কম ঘর চন পরে।"
+next = "লক্ষ্যগান দূরর এক কোনাত সরান। দুই মাথা তুন খুঁজিলে কি তয়ও এত লাভ অয়?"
+
+[text.Sylheti]
+question = "দুই মাথা থাকি বিসরাইলে কিতা জলদি অয়?"
+about = "BFS আর Bidirectional BFS, লুপওয়ালা ত্রিভুজ গোলকধাঁধা"
+why = [
+    "BFS খালি হুরু থাকি ছড়ায়। লক্ষ্যত ফৌঁছার আগে হে ঘর দেখছে {visited1}।",
+    "Bidirectional BFS হুরু আর লক্ষ্য দুই দিক থাকি ছড়ায়, আর যেখানো দুইটা মিলে হনো থামে। হে দেখছে {visited2}।",
+    "দুইটা ফথোউ ধাপ {steps1}। ফত্যেক দিকর খালি কিছু ফথ যাওয়া লাগছে, অউ লাগি কুনোটা বেশি ছড়াইছে না।",
+]
+rule = "দুইজনেউ হকলর চাইতে কম ধাপর ফথ ফায়। দুই মাথা থাকি বিসরাইলে বেশির ভাগ সময় কম ঘর দেখা লাগে।"
+next = "লক্ষ্যটা দূরর এক কোনাত সরাইন। দুই মাথা থাকি বিসরাইলে কিতা অখনও অত লাভ অয়?"

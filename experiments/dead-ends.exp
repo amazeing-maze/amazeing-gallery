@@ -1,0 +1,77 @@
+# A guided experiment. How this file works: "Adding an experiment" in docs/development/README.md.
+
+# The start and the goal, as row and column.
+start = [15, 0]
+goal = [0, 27]
+# The two solvers raced: 1 and 2 in the texts.
+solvers = ["dead-end-filling", "bfs"]
+answer = "yes"
+# Steps a second it is watched at.
+speed = 30
+# The numbers compared: steps, cost, visited.
+show = ["steps", "visited"]
+# A maze file: 0 wall, 1 open, 2 mud, 3 water.
+maze = """
+brick
+ 0  0  1  1  1  1  0  1  1  0  1  1  0  1  1  0  1  1  0  1  0  1  0  1  0  0  1  1  0  1  1
+ 0  1  0  0  0  1  0  0  1  0  0  1  0  0  1  1  0  1  0  1  1  0  0  1  1  1  0  1  1  0  1
+ 1  0  0  0  1  1  0  1  1  0  0  0  1  1  1  0  0  0  1  1  0  0  0  1  0  0  1  0  0  1  0
+ 1  1  1  1  0  1  0  0  1  0  0  0  0  0  1  1  1  0  0  0  1  1  1  0  1  1  0  1  0  1  0
+ 1  0  0  0  0  0  1  1  1  0  1  1  0  0  1  0  0  0  1  0  1  0  0  1  0  0  0  1  0  0  1
+ 0  1  0  0  1  1  0  0  1  0  0  1  1  0  1  1  0  0  1  0  0  1  1  0  1  1  0  1  0  1  0
+ 1  0  1  0  1  0  0  1  0  1  0  1  0  1  1  0  1  1  1  0  1  1  0  1  1  0  0  0  1  0  0
+ 1  1  0  1  0  1  1  0  0  1  0  0  1  0  1  0  0  0  0  1  0  0  1  0  0  1  0  1  0  1  0
+ 1  0  1  1  0  1  0  1  0  0  1  1  0  1  0  1  0  1  1  0  0  1  0  1  0  0  1  1  0  0  1
+ 0  1  0  0  1  0  0  1  0  1  0  1  1  0  0  1  0  0  1  0  1  0  0  1  0  1  0  1  0  1  0
+ 0  1  0  1  1  0  0  0  1  0  0  1  0  1  0  0  1  0  0  1  0  1  1  0  1  0  0  0  1  1  0
+ 1  0  1  0  1  1  1  0  1  1  1  0  0  1  1  0  1  0  1  0  1  0  0  1  0  1  1  1  0  1  1
+ 0  1  0  0  1  0  0  0  1  0  0  1  0  1  0  0  0  1  1  0  1  0  1  1  0  1  0  0  1  0  0
+ 1  0  1  0  1  1  0  1  0  1  0  1  0  0  1  1  0  0  1  1  0  0  0  1  1  0  1  0  1  1  1
+ 1  0  1  0  1  0  0  0  0  0  1  1  0  1  0  0  1  1  1  0  1  0  1  1  0  0  0  1  0  0  0
+ 1  0  1  1  0  1  0  1  1  1  0  0  1  0  0  1  0  0  1  0  1  0  0  1  1  0  1  0  0  0  0
+ 1  0  1  0  1  1  0  1  0  0  1  1  0  1  1  1  0  1  1  0  0  1  1  1  0  1  1  0  0  0  0
+"""
+
+[text.English]
+question = "Can you find the way by only closing dead ends?"
+about = "Dead End Filling and BFS, a brick maze without loops"
+why = [
+    "Dead End Filling never looks for the goal. It fills every dead end back to its junction, over and over: {visited1} cells.",
+    "What is left open is the route, {steps1} steps. A maze without loops has only one.",
+    "BFS spread out from the start and visited {visited2} cells to find the same route.",
+]
+rule = "Both find a route of fewest steps. Filling needs the whole maze in view, BFS does not."
+next = "Open a wall or two to make a loop. What is left when the filling ends?"
+
+[text.Bangla]
+question = "শুধু কানাগলি বন্ধ করেই কি পথ পাওয়া যায়?"
+about = "Dead End Filling ও BFS, লুপ ছাড়া ইটের গোলকধাঁধা"
+why = [
+    "Dead End Filling কখনো লক্ষ্য খোঁজে না। সে বারবার প্রতিটি কানাগলি মোড় পর্যন্ত ভরাট করে: ঘর {visited1}।",
+    "যা খোলা থাকে সেটিই পথ, ধাপ {steps1}। লুপ ছাড়া গোলকধাঁধায় পথ একটিই।",
+    "BFS শুরু থেকে ছড়িয়ে একই পথ পেতে ঘর দেখেছে {visited2}।",
+]
+rule = "দুজনেই সবচেয়ে কম ধাপের পথ পায়। ভরাট করতে পুরো গোলকধাঁধা দেখা চাই, BFS-এর তা লাগে না।"
+next = "একটি বা দুটি দেয়াল খুলে লুপ বানান। ভরাট শেষ হলে কী বাকি থাকে?"
+
+[text.Chittagonian]
+question = "খালি কানাগলি বন্ধ গরি কি পথ পন যায়?"
+about = "Dead End Filling আর BFS, লুপ ছাড়া ইডর গোলকধাঁধা"
+why = [
+    "Dead End Filling কনোদিন লক্ষ্য ন খোঁজে। ইতে বারবার পত্তি কানাগলি মোড় পইযযন্ত ভরায়: ঘর {visited1}।",
+    "যিয়ান খোলা থাকে হিয়ানই পথ, ধাপ {steps1}। লুপ ছাড়া গোলকধাঁধাত পথ এক্কানই।",
+    "BFS শুরু তুন ছড়াই একই পথ পাইতে ঘর চাইয়ে {visited2}।",
+]
+rule = "দুইজনে বেয়াকত্তুন কম ধাপর পথ পায়। ভরাইতে পুরা গোলকধাঁধা দেহা লাগে, BFS-অর হিয়ান ন লাগে।"
+next = "এক্কান দুইয়ান দেয়াল খুলি লুপ বানন। ভরা শেষ অইলে কি বাকি থাকে?"
+
+[text.Sylheti]
+question = "খালি কানাগলি বন্ধ করিয়াউ কিতা ফথ ফাওয়া যায়?"
+about = "Dead End Filling আর BFS, লুপ ছাড়া ইটর গোলকধাঁধা"
+why = [
+    "Dead End Filling কুনো সময় লক্ষ্য বিসরায় না। হে বারবার ফত্যেক কানাগলি মোড় ফর্যন্ত ভরে: ঘর {visited1}।",
+    "যেটা খোলা থাকে ওটাউ ফথ, ধাপ {steps1}। লুপ ছাড়া গোলকধাঁধাত ফথ একটাউ।",
+    "BFS হুরু থাকি ছড়াইয়া একউ ফথ ফাইতে ঘর দেখছে {visited2}।",
+]
+rule = "দুইজনেউ হকলর চাইতে কম ধাপর ফথ ফায়। ভরতে ফুরা গোলকধাঁধা দেখা লাগে, BFS-র ওটা লাগে না।"
+next = "একটা দুইটা দেওয়াল খুলিয়া লুপ বানাইন। ভরা শেষ অইলে কিতা বাকি থাকে?"

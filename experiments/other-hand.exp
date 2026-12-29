@@ -1,0 +1,77 @@
+# A guided experiment. How this file works: "Adding an experiment" in docs/development/README.md.
+
+# The start and the goal, as row and column.
+start = [13, 2]
+goal = [15, 32]
+# The two solvers raced: 1 and 2 in the texts.
+solvers = ["wall-follower", "left-wall-follower"]
+answer = "yes"
+# Steps a second it is watched at.
+speed = 52
+# The numbers compared: steps, cost, visited.
+show = ["steps", "visited"]
+# A maze file: 0 wall, 1 open, 2 mud, 3 water.
+maze = """
+square
+ 1  1  1  1  1  0  1  1  0  0  1  1  1  1  0  1  1  1  1  0  1  1  1  0  1  1  1  1  0  1  1  1  1
+ 1  0  1  0  1  1  0  1  1  1  1  0  0  1  1  1  0  1  0  0  1  0  1  0  0  1  0  1  1  1  0  0  1
+ 1  0  0  0  0  1  1  0  1  0  1  1  0  0  0  0  1  1  0  1  1  0  1  1  1  0  0  0  0  0  1  1  1
+ 1  1  1  0  1  1  0  1  1  0  1  0  1  1  1  1  1  0  1  1  0  0  0  0  1  1  0  1  1  1  0  0  1
+ 1  0  1  0  1  0  1  0  1  1  0  1  1  0  0  0  1  1  0  1  1  0  1  1  0  1  0  1  0  1  1  1  1
+ 1  0  1  0  1  1  1  1  0  0  1  1  0  1  1  0  0  1  1  0  1  0  1  0  0  1  1  1  0  0  0  1  0
+ 1  0  1  1  0  1  0  1  1  0  1  0  1  1  0  1  1  1  0  1  1  0  1  0  1  0  0  0  1  1  0  1  1
+ 1  0  0  1  1  0  1  0  1  1  1  0  1  0  1  1  0  1  0  1  0  1  1  1  1  1  1  1  0  1  1  0  1
+ 1  1  1  0  1  0  1  1  0  0  0  1  1  1  1  0  1  0  1  1  0  1  0  0  0  1  0  1  1  0  1  1  1
+ 1  0  0  1  1  0  0  1  1  1  1  0  1  0  0  1  1  0  1  0  1  1  1  1  0  1  1  0  1  1  0  1  0
+ 1  1  0  1  0  1  0  1  0  1  0  0  1  1  0  1  0  1  1  1  0  1  0  1  0  1  0  0  0  0  0  1  1
+ 0  1  0  1  0  1  1  1  0  1  1  1  0  1  0  1  1  0  0  1  0  1  1  0  1  1  1  0  1  1  1  1  0
+ 1  1  0  1  1  0  0  1  1  0  1  0  1  1  1  0  1  1  1  1  0  0  0  0  1  0  1  0  1  0  0  0  1
+ 0  1  1  0  1  1  1  0  1  0  1  0  1  0  1  1  0  0  0  0  1  1  1  1  1  0  0  1  1  0  1  1  1
+ 1  0  1  1  0  0  1  0  1  0  1  1  1  0  0  0  1  1  1  0  1  0  0  1  0  1  1  1  0  1  1  0  1
+ 1  0  1  0  1  0  1  1  0  1  0  0  0  1  1  1  0  0  1  1  1  0  1  0  1  1  0  1  0  0  1  0  1
+ 1  1  1  1  1  1  0  1  1  1  1  1  1  1  0  1  1  1  1  0  1  1  1  1  1  0  1  1  1  1  1  0  1
+"""
+
+[text.English]
+question = "Does it matter which hand you keep on the wall?"
+about = "Wall Follower and Left Wall Follower, a maze without loops"
+why = [
+    "Wall Follower keeps its right hand on the wall. Here that leads almost straight to the goal: {visited1} cells visited.",
+    "Left Wall Follower keeps its left hand on the wall. It walked into nearly every dead end first: {visited2} cells.",
+    "Without the wrong turns both routes are the same {steps1} steps, since a maze without loops has only one.",
+]
+rule = "Without loops either hand arrives, one often sooner. With loops both can miss the goal."
+next = "Swap the start and the goal. Which hand is better now?"
+
+[text.Bangla]
+question = "কোন হাত দেয়ালে রাখছেন তাতে কি কিছু যায় আসে?"
+about = "Wall Follower ও Left Wall Follower, লুপ ছাড়া গোলকধাঁধা"
+why = [
+    "Wall Follower ডান হাত দেয়ালে রাখে। এখানে তাতে প্রায় সোজা লক্ষ্যে যাওয়া যায়: ঘর দেখেছে {visited1}।",
+    "Left Wall Follower বাঁ হাত দেয়ালে রাখে। সে আগে প্রায় সব কানাগলিতে ঢুকেছে: ঘর দেখেছে {visited2}।",
+    "ভুল মোড় বাদ দিলে দুটি পথ একই, ধাপ {steps1}, কারণ লুপ ছাড়া গোলকধাঁধায় পথ একটিই।",
+]
+rule = "লুপ না থাকলে যেকোনো হাতেই পৌঁছানো যায়, প্রায়ই একটিতে আগে। লুপ থাকলে দুটিই লক্ষ্য হারাতে পারে।"
+next = "শুরু আর লক্ষ্য অদলবদল করুন। এখন কোন হাত ভালো?"
+
+[text.Chittagonian]
+question = "কন আত দেয়ালত রাইখ্যন হিয়ানে কি কিছু যায় আইয়ে?"
+about = "Wall Follower আর Left Wall Follower, লুপ ছাড়া গোলকধাঁধা"
+why = [
+    "Wall Follower ডাইন আত দেয়ালত রাখে। এডে হিয়ানে পেরায় সোজা লক্ষ্যত যন যায়: ঘর চাইয়ে {visited1}।",
+    "Left Wall Follower বাঁ আত দেয়ালত রাখে। ইতে আগে পেরায় বেয়াক কানাগলিত ঢুইক্কে: ঘর চাইয়ে {visited2}।",
+    "ভুল মোড় বাদ দিলে দুইয়ান পথ একই, ধাপ {steps1}, কিয়া লুপ ছাড়া গোলকধাঁধাত পথ এক্কানই।",
+]
+rule = "লুপ ন থাইলে যেকোনো আতে পৌঁছন যায়, বেশির ভাগ এক্কানত আগে। লুপ থাইলে দুইয়ানে লক্ষ্য হারাইত পারে।"
+next = "শুরু আর লক্ষ্য অদলবদল গরন। এহন কন আত গম?"
+
+[text.Sylheti]
+question = "কুন আত দেওয়ালো রাখরা অতায় কিতা কিছু যায় আয়?"
+about = "Wall Follower আর Left Wall Follower, লুপ ছাড়া গোলকধাঁধা"
+why = [
+    "Wall Follower ডাইন আত দেওয়ালো রাখে। ইনো অতায় ফেরায় হুজা লক্ষ্যত যাওয়া যায়: ঘর দেখছে {visited1}।",
+    "Left Wall Follower বাউ আত দেওয়ালো রাখে। হে আগে ফেরায় হকল কানাগলিত হামাইছে: ঘর দেখছে {visited2}।",
+    "ভুল মোড় বাদ দিলে দুইটা ফথ একউ, ধাপ {steps1}, কারণ লুপ ছাড়া গোলকধাঁধাত ফথ একটাউ।",
+]
+rule = "লুপ না থাকলে যেকোনো আতেউ ফৌঁছা যায়, বেশির ভাগ একটাত আগে। লুপ থাকলে দুইটাউ লক্ষ্য আরাইতে ফারে।"
+next = "হুরু আর লক্ষ্য অদলবদল করইন। অখন কুন আত ভালা?"

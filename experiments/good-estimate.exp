@@ -1,0 +1,75 @@
+# A guided experiment. How this file works: "Adding an experiment" in docs/development/README.md.
+
+# The start and the goal, as row and column.
+start = [7, 9]
+goal = [6, 29]
+# The two solvers raced: 1 and 2 in the texts.
+solvers = ["a-star", "dijkstra"]
+answer = "yes"
+# Steps a second it is watched at.
+speed = 24
+# The numbers compared: steps, cost, visited.
+show = ["steps", "visited"]
+# A maze file: 0 wall, 1 open, 2 mud, 3 water.
+maze = """
+square
+ 1  1  1  0  1  1  1  0  1  1  1  1  1  1  1  1  1  1  0  1  1  1  0  1  1  1  1  0  1  0  1
+ 0  1  0  1  1  0  1  1  0  0  0  0  1  0  1  0  0  0  0  1  1  1  1  1  1  0  1  1  1  1  1
+ 1  1  1  0  1  1  0  1  1  1  1  0  1  0  0  1  1  1  1  1  0  1  0  1  0  1  0  1  1  0  1
+ 1  0  1  1  0  1  0  1  0  1  1  0  1  1  0  1  0  1  1  1  1  0  1  1  1  1  1  0  1  1  0
+ 1  0  1  0  0  1  1  1  1  0  1  0  0  1  1  1  1  0  1  1  1  0  1  0  1  0  1  1  0  1  1
+ 1  0  1  0  1  0  1  0  1  0  1  1  1  0  1  0  1  1  0  1  0  1  1  0  1  1  1  1  1  1  1
+ 1  0  1  1  1  0  1  1  0  1  0  0  1  0  1  0  0  1  1  1  0  1  0  1  1  0  1  1  1  1  1
+ 0  1  1  0  1  1  1  1  0  1  1  0  1  1  0  1  0  0  1  0  1  1  0  1  1  1  1  0  1  0  1
+ 0  1  0  1  1  0  0  1  1  0  1  0  1  0  1  1  1  1  0  0  1  0  1  1  0  1  1  0  1  1  1
+ 1  1  0  1  1  1  1  0  1  1  1  0  1  0  1  0  1  0  1  1  1  0  1  0  0  1  0  1  1  0  1
+ 1  0  1  1  1  1  0  1  1  0  1  0  1  1  1  0  1  0  1  0  1  1  1  1  1  1  1  1  0  1  1
+ 1  0  1  0  1  0  1  1  1  1  1  1  0  0  1  1  1  1  1  0  1  1  0  1  1  0  1  1  0  0  1
+ 1  1  1  0  1  0  1  0  1  1  1  1  1  1  0  1  0  1  1  1  0  1  0  1  0  0  1  1  1  1  1
+ 0  1  1  1  0  0  1  0  0  0  1  0  1  0  1  0  1  0  1  1  0  1  1  1  0  0  1  0  0  1  1
+ 1  1  1  1  1  1  1  1  1  1  1  0  1  1  1  1  1  1  1  1  0  1  1  1  1  1  1  1  1  1  1
+"""
+
+[text.English]
+question = "Can a solver search less and still find a shortest route?"
+about = "A Star and Dijkstra, a wide maze with loops"
+why = [
+    "Dijkstra spreads out evenly in every direction. It visited {visited2} cells.",
+    "A Star also estimates how far each cell is from the goal and tries the most promising first. It visited {visited1}.",
+    "Both routes take {steps1} steps. The estimate is never more than the real distance, so A Star does not miss a shortest route.",
+]
+rule = "Both find a cheapest route. A Star usually visits fewer cells."
+next = "Move the goal to the other side of the start. Does A Star still visit fewer cells?"
+
+[text.Bangla]
+question = "কম খুঁজেও কি সবচেয়ে ছোট পথ পাওয়া যায়?"
+about = "A Star ও Dijkstra, লুপওয়ালা চওড়া গোলকধাঁধা"
+why = [
+    "Dijkstra সব দিকে সমান ভাবে ছড়ায়। সে ঘর দেখেছে {visited2}।",
+    "A Star প্রতিটি ঘর থেকে লক্ষ্য কত দূর তাও আন্দাজ করে, আর যেটি সবচেয়ে ভালো মনে হয় সেটি আগে দেখে। সে দেখেছে {visited1}।",
+    "দুটি পথেই ধাপ {steps1}। আন্দাজ কখনো আসল দূরত্বের বেশি হয় না, তাই A Star সবচেয়ে ছোট পথ হারায় না।",
+]
+rule = "দুজনেই সবচেয়ে সস্তা পথ পায়। A Star সাধারণত কম ঘর দেখে।"
+next = "লক্ষ্যটি শুরুর অন্য পাশে সরান। A Star কি তখনও কম ঘর দেখে?"
+
+[text.Chittagonian]
+question = "কম খুঁজিও কি বেয়াকত্তুন ছোড পথ পন যায়?"
+about = "A Star আর Dijkstra, লুপওয়ালা চড়া গোলকধাঁধা"
+why = [
+    "Dijkstra বেয়াক মিক্কা সমান ছড়ায়। ইতে ঘর চাইয়ে {visited2}।",
+    "A Star পত্তি ঘর তুন লক্ষ্য হত দূর হিয়ানও আন্দাজ গরে, আর যিয়ান বেয়াকত্তুন গম লাগে হিয়ান আগে চায়। ইতে চাইয়ে {visited1}।",
+    "দুইয়ান পথত ধাপ {steps1}। আন্দাজ আসল দূর তুন কনোদিন বেশি ন অয়, তাই A Star বেয়াকত্তুন ছোড পথ ন হারায়।",
+]
+rule = "দুইজনে বেয়াকত্তুন সস্তা পথ পায়। A Star বেশির ভাগ সময় কম ঘর চায়।"
+next = "লক্ষ্যগান শুরুর আরেক পাশে সরান। A Star কি তয়ও কম ঘর চায়?"
+
+[text.Sylheti]
+question = "কম বিসরাইয়াও কিতা হকলর চাইতে ছোটো ফথ ফাওয়া যায়?"
+about = "A Star আর Dijkstra, লুপওয়ালা চওড়া গোলকধাঁধা"
+why = [
+    "Dijkstra হকল দিকে হমান ছড়ায়। হে ঘর দেখছে {visited2}।",
+    "A Star ফত্যেক ঘর থাকি লক্ষ্য কত দূর তাও আন্দাজ করে, আর যেটা হকলর চাইতে ভালা লাগে ওটা আগে দেখে। হে দেখছে {visited1}।",
+    "দুইটা ফথোউ ধাপ {steps1}। আন্দাজ আসল দূর থাকি কুনো সময় বেশি অয় না, অউ লাগি A Star হকলর চাইতে ছোটো ফথ আরায় না।",
+]
+rule = "দুইজনেউ হকলর চাইতে সস্তা ফথ ফায়। A Star বেশির ভাগ সময় কম ঘর দেখে।"
+next = "লক্ষ্যটা শুরুর আরক ফাশে সরাইন। A Star কিতা অখনও কম ঘর দেখে?"

@@ -1,0 +1,89 @@
+# A guided experiment. How this file works: "Adding an experiment" in docs/development/README.md.
+
+# The start and the goal, as row and column.
+start = [5, 0]
+goal = [21, 25]
+# The two solvers raced: 1 and 2 in the texts.
+solvers = ["weighted-a-star", "a-star"]
+answer = "no"
+# Steps a second it is watched at.
+speed = 30
+# The numbers compared: steps, cost, visited.
+show = ["steps", "visited"]
+# A maze file: 0 wall, 1 open, 2 mud, 3 water.
+maze = """
+octagon-square
+ 1  0  1  1  1  0  1  1  1  1  0  1  0  1  1  1  1  1  1  0  1  1  1  1  0  1  0
+ 0  1  1  1  1  1  0  0  0  0  0  1  0  0  0  0  0  1  0  0  1  0  0  1  1  1  1
+ 1  1  0  1  0  0  0  1  0  1  1  0  1  0  1  0  1  0  1  1  1  0  1  0  1  0  1
+ 1  1  1  1  0  1  0  1  1  0  1  1  1  1  1  0  0  1  0  0  1  1  1  1  0  1  1
+ 0  0  0  0  1  1  1  1  0  0  0  1  0  0  1  0  1  0  0  1  0  0  0  0  0  1  0
+ 1  1  0  1  0  0  0  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ 1  0  1  1  0  0  1  0  0  1  0  0  1  0  1  0  0  0  1  0  1  0  1  0  1  0  1
+ 1  0  0  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  0  0  0  1  1  1  1  0  0
+ 0  1  1  0  0  1  0  1  0  0  1  0  0  1  0  1  0  1  0  1  1  1  0  0  0  0  1
+ 0  0  1  1  1  1  0  0  0  1  1  1  0  0  0  0  0  0  1  0  0  0  1  1  1  1  1
+ 1  1  0  1  0  0  0  1  0  0  0  1  0  1  0  1  0  1  0  1  0  0  1  1  1  0  0
+ 0  0  1  1  1  1  1  1  1  1  0  0  1  1  1  0  1  1  0  1  1  1  0  1  1  0  0
+ 0  1  0  0  1  0  1  0  1  0  1  1  0  0  0  0  1  0  1  0  0  1  0  1  0  0  0
+ 1  1  0  0  1  1  1  0  1  1  0  0  1  0  1  0  0  1  0  0  1  1  1  0  1  1  1
+ 1  0  1  1  1  0  0  1  0  1  0  1  0  1  1  0  1  0  0  1  1  0  1  0  1  1  1
+ 0  1  0  0  1  0  0  0  1  0  1  1  1  0  1  1  1  1  0  0  0  1  1  0  0  0  0
+ 1  0  0  1  0  1  1  0  1  0  1  1  1  0  0  1  0  0  1  0  1  1  0  0  1  1  1
+ 0  1  0  0  1  0  1  0  1  1  1  1  1  1  1  1  1  1  0  1  0  1  1  1  0  0  1
+ 1  0  1  0  1  0  0  0  1  0  0  1  1  1  1  0  0  1  0  1  0  1  1  0  0  1  0
+ 0  0  0  1  1  0  1  0  1  1  0  0  1  0  0  1  1  1  0  0  1  0  1  0  1  1  1
+ 0  1  1  1  0  0  0  1  0  1  0  1  1  0  1  0  1  0  1  1  0  1  0  1  1  0  1
+ 1  0  0  1  0  0  1  1  1  1  0  0  1  1  1  1  1  1  0  1  1  1  0  0  1  1  1
+ 1  0  0  1  1  1  1  0  0  0  0  1  0  0  0  1  1  0  0  0  1  0  0  1  0  0  0
+ 1  1  1  0  0  0  1  0  0  1  1  1  1  1  1  1  1  1  1  0  0  0  1  1  1  0  1
+ 0  0  1  0  1  0  1  1  1  1  0  0  1  0  0  0  1  0  1  1  1  0  0  0  0  1  1
+ 1  1  0  0  0  1  0  0  1  0  1  0  0  1  1  1  1  0  1  0  0  1  0  1  0  0  1
+ 0  1  0  1  0  1  0  1  0  1  0  1  1  0  1  0  0  0  1  1  1  1  1  1  0  1  0
+ 0  0  1  1  1  1  0  0  0  1  1  0  1  1  1  0  1  1  0  0  1  1  0  1  0  0  1
+ 1  1  0  0  1  0  1  1  1  0  1  0  0  1  0  1  1  0  0  1  0  1  0  0  1  1  1
+"""
+
+[text.English]
+question = "Does A Star in a hurry still find the shortest route?"
+about = "Weighted A Star and A Star, octagons and squares with loops"
+why = [
+    "Weighted A Star counts its estimate of the way left twice, so it hurries towards the goal. It visited only {visited1} cells.",
+    "But it does not go back to check what it passed by. Its route takes {steps1} steps.",
+    "A Star visited {visited2} cells and found a route of {steps2} steps: {more_steps} fewer.",
+]
+rule = "Weighted A Star: at most twice the lowest cost, often quickly. A Star: a cheapest route."
+next = "Move the goal and race again. Does the hurried search ever find the shortest route?"
+
+[text.Bangla]
+question = "তাড়াহুড়ো করা A Star কি তবুও সবচেয়ে ছোট পথ পায়?"
+about = "Weighted A Star ও A Star, লুপওয়ালা অষ্টভুজ ও বর্গ"
+why = [
+    "Weighted A Star বাকি পথের আন্দাজ দুবার গোনে, তাই লক্ষ্যের দিকে তাড়াতাড়ি যায়। সে ঘর দেখেছে মাত্র {visited1}।",
+    "কিন্তু যা পাশ কাটিয়ে গেছে তা আর ফিরে দেখে না। তার পথে ধাপ {steps1}।",
+    "A Star ঘর দেখেছে {visited2}, আর তার পথে ধাপ {steps2}: {more_steps} কম।",
+]
+rule = "Weighted A Star: খরচ সবচেয়ে কমের বড়জোর দ্বিগুণ, প্রায়ই তাড়াতাড়ি। A Star: সবচেয়ে সস্তা পথ।"
+next = "লক্ষ্য সরিয়ে আবার দৌড় দেখুন। তাড়াহুড়ো করে কি কখনো সবচেয়ে ছোট পথ পাওয়া যায়?"
+
+[text.Chittagonian]
+question = "তাড়াহুড়া গরা A Star কি তয়ও বেয়াকত্তুন ছোড পথ পায়?"
+about = "Weighted A Star আর A Star, লুপওয়ালা অষ্টভুজ আর বর্গ"
+why = [
+    "Weighted A Star বাকি পথর আন্দাজ দুইবার গনে, তাই লক্ষ্যর মিক্কা তাড়াতাড়ি যায়। ইতে ঘর চাইয়ে খালি {visited1}।",
+    "কিন্তু যিয়ান ফেলাই গেইয়ে হিয়ান আর ফিরি ন চায়। ইতার পথত ধাপ {steps1}।",
+    "A Star ঘর চাইয়ে {visited2}, আর ইতার পথত ধাপ {steps2}: {more_steps} কম।",
+]
+rule = "Weighted A Star: খরচ বেয়াকত্তুন কমর বেশি অইলে দুই গুণ, বেশির ভাগ তাড়াতাড়ি। A Star: বেয়াকত্তুন সস্তা পথ।"
+next = "লক্ষ্য সরাই আবার দৌড় চান। তাড়াহুড়া গরি কি কনোদিন বেয়াকত্তুন ছোড পথ পন যায়?"
+
+[text.Sylheti]
+question = "তাড়াহুড়া করা A Star কিতা তেও হকলর চাইতে ছোটো ফথ ফায়?"
+about = "Weighted A Star আর A Star, লুপওয়ালা অষ্টভুজ আর বর্গ"
+why = [
+    "Weighted A Star বাকি ফথর আন্দাজ দুইবার গনে, অউ লাগি লক্ষ্যর দিকে জলদি যায়। হে ঘর দেখছে খালি {visited1}।",
+    "কিন্তু যেটা ফালাইয়া গেছে ওটা আর ফিরিয়া দেখে না। তার ফথো ধাপ {steps1}।",
+    "A Star ঘর দেখছে {visited2}, আর তার ফথো ধাপ {steps2}: {more_steps} কম।",
+]
+rule = "Weighted A Star: খরচ হকলর চাইতে কমর বেশি অইলে দুই গুণ, বেশির ভাগ জলদি। A Star: হকলর চাইতে সস্তা ফথ।"
+next = "লক্ষ্য সরাইয়া আবার দৌড় দেখইন। তাড়াহুড়া করিয়া কিতা কুনো সময় হকলর চাইতে ছোটো ফথ ফাওয়া যায়?"
