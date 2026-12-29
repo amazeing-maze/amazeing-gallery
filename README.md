@@ -36,11 +36,4 @@ share a file or a changed version, keep it under the same licence and say what y
 
 ## Contribute
 
-Open a pull request with your file in its folder, and say in it where the file comes from.
-
-- Share your own work, or work whose licence allows sharing it under AGPL-3.0: then name its author. By contributing, you
-  agree that your file is released under the [AGPL-3.0](LICENSE).
-- Names in lowercase with hyphens. Mazes: `shape-kind-ROWSxCOLS.maze`, such as `hexagon-perfect-250x350.maze`.
-- Open the file in amazeing first, to see that it works.
-- The files built into the app are copies here. Propose changes to those in the
-  [app's repository](https://github.com/amazeing-maze/amazeing).
+Your mazes, themes, maps and experiments are welcome, and need no git: the [guide](CONTRIBUTING.md) says how.
