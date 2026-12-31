@@ -7,9 +7,9 @@ download, use and share.
 
 | | Files | |
 |---|---:|---|
-| [Mazes](docs/mazes/README.md) | [31](mazes/) | Mazes of many cell shapes and sizes, `.maze` |
+| [Mazes](docs/mazes/README.md) | [106](mazes/) | Mazes of many cell shapes and sizes, `.maze` |
 | [Themes](docs/themes/README.md) | [21](themes/) | Colours for the maze and the window, `.toml` |
-| [Micromouse maps](docs/mms/README.md) | [1](mms/) | Text maps, as micromouse contests use them, `.txt` |
+| [Micromouse maps](docs/mms/README.md) | [25](mms/) | Text maps, as micromouse contests use them, `.txt` |
 | [Experiments](docs/experiments/README.md) | [8](experiments/) | A question, a maze and two solvers, `.exp` |
 
 <a href="docs/mazes/README.md"><img src="docs/mazes/images/medium-penrose-perfect-65x144.svg" alt="Mazes" height="150"></a>
