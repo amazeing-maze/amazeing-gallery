@@ -8,7 +8,7 @@ Each picture is a small maze in the theme's colours. Start the desktop app with 
 amazeing --colors themes/fjord.toml
 ```
 
-The name leads to the file: choose **Download raw file** there.
+The name leads to the file: on GitHub choose **Download raw file** there, on the site save it.
 
 <!-- gallery: start, written by cargo gallery -->
 

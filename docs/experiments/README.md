@@ -7,7 +7,7 @@ Each asks a question, then races two solvers on a maze to answer it. The picture
 In the desktop app: **File → Library → Experiments…**, type the path of the `experiments` folder in **Folder** and press
 `Enter`.
 
-The name leads to the file: choose **Download raw file** there.
+The name leads to the file: on GitHub choose **Download raw file** there, on the site save it.
 
 <!-- gallery: start, written by cargo gallery -->
 

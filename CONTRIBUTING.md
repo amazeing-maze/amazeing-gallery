@@ -6,14 +6,15 @@ Mazes, themes, micromouse maps and experiments are all welcome.
 
 ## Add a file
 
-1. **Make it** in [amazeing](https://github.com/amazeing-maze/amazeing#readme), or by hand:
+1. **Make it** in [amazeing](https://amazeing-maze.github.io/amazeing/), or by hand:
    - Maze: draw or generate one, then **File ▸ Save as…**.
    - Micromouse map: the same with a flat square maze, saved as `.txt`.
-   - Theme: copy one from [`themes/`](themes/) and change its colours.
-     [Making a theme](https://github.com/amazeing-maze/amazeing/blob/master/docs/reference/themes.md#making-a-theme) lists
+   - Theme: copy one from [`themes/`](https://github.com/amazeing-maze/amazeing-gallery/tree/master/themes) and change its
+     colours.
+     [Making a theme](https://amazeing-maze.github.io/amazeing/docs/reference/themes.html#making-a-theme) lists
      them all.
-   - Experiment: copy one from [`experiments/`](experiments/).
-     [Adding an experiment](https://github.com/amazeing-maze/amazeing/blob/master/docs/development/README.md#adding-an-experiment)
+   - Experiment: copy one from [`experiments/`](https://github.com/amazeing-maze/amazeing-gallery/tree/master/experiments).
+     [Write your own experiment](https://amazeing-maze.github.io/amazeing/docs/reference/gui.html#write-your-own-experiment)
      explains each line. One language is enough.
 2. **Open it** in amazeing, to see that it works. The [README](README.md#use-a-file) says how. The app lists a broken
    experiment with what is wrong and on which line.
@@ -42,14 +43,10 @@ At most 1 MB a file, and nothing else: no pictures, archives or programs.
 
 ## Files built into the app
 
-They are copies here. Propose changes to those in the
-[app's repository](https://github.com/amazeing-maze/amazeing/blob/master/CONTRIBUTING.md).
+They are copies here. To suggest a change to one,
+[open an issue](https://github.com/amazeing-maze/amazeing-gallery/issues) instead of a pull request.
 
 ## What is checked
 
 Before a pull request is merged: folder, name and size, and that amazeing can read every maze, map and theme.
-Experiments are opened by hand. To run the check yourself, with amazeing built from source beside this folder:
-
-```sh
-.github/check.sh ../amazeing
-```
+Experiments are opened by hand.

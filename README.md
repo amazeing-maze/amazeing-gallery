@@ -1,28 +1,29 @@
 # amazeing gallery
 
-Mazes, themes, micromouse maps and experiments for [amazeing](https://github.com/amazeing-maze/amazeing), free to
+Mazes, themes, micromouse maps and experiments for [amazeing](https://amazeing-maze.github.io/amazeing/), free to
 download, use and share.
 
 <!-- gallery: start, written by cargo gallery -->
 
 | | Files | |
 |---|---:|---|
-| [Mazes](docs/mazes/README.md) | [106](mazes/) | Mazes of many cell shapes and sizes, `.maze` |
-| [Themes](docs/themes/README.md) | [21](themes/) | Colours for the maze and the window, `.toml` |
-| [Micromouse maps](docs/mms/README.md) | [25](mms/) | Text maps, as micromouse contests use them, `.txt` |
-| [Experiments](docs/experiments/README.md) | [8](experiments/) | A question, a maze and two solvers, `.exp` |
+| [Mazes](docs/mazes/README.md) | [106](https://github.com/amazeing-maze/amazeing-gallery/tree/master/mazes) | Mazes of many cell shapes and sizes, `.maze` |
+| [Themes](docs/themes/README.md) | [21](https://github.com/amazeing-maze/amazeing-gallery/tree/master/themes) | Colours for the maze and the window, `.toml` |
+| [Micromouse maps](docs/mms/README.md) | [25](https://github.com/amazeing-maze/amazeing-gallery/tree/master/mms) | Text maps, as micromouse contests use them, `.txt` |
+| [Experiments](docs/experiments/README.md) | [8](https://github.com/amazeing-maze/amazeing-gallery/tree/master/experiments) | A question, a maze and two solvers, `.exp` |
 
-<a href="docs/mazes/README.md"><img src="docs/mazes/images/medium-penrose-perfect-65x144.svg" alt="Mazes" height="150"></a>
-<a href="docs/themes/README.md"><img src="docs/themes/images/fjord.svg" alt="Themes" height="150"></a>
-<a href="docs/mms/README.md"><img src="docs/mms/images/loops-16x16.svg" alt="Micromouse maps" height="150"></a>
-<a href="docs/experiments/README.md"><img src="docs/experiments/images/longer-route.svg" alt="Experiments" height="150"></a>
+<a href="docs/mazes/"><img src="docs/mazes/images/medium-penrose-perfect-65x144.svg" alt="Mazes" height="150"></a>
+<a href="docs/themes/"><img src="docs/themes/images/fjord.svg" alt="Themes" height="150"></a>
+<a href="docs/mms/"><img src="docs/mms/images/loops-16x16.svg" alt="Micromouse maps" height="150"></a>
+<a href="docs/experiments/"><img src="docs/experiments/images/longer-route.svg" alt="Experiments" height="150"></a>
 
 <!-- gallery: end -->
 
 ## Use a file
 
-Open the file here and choose **Download raw file**, or take everything with **Code ▸ Download ZIP**. Then, in the
-[amazeing](https://github.com/amazeing-maze/amazeing#readme) desktop app:
+Pick one from the lists above: on GitHub choose **Download raw file**, on the site save it. Or take
+[everything as a ZIP](https://github.com/amazeing-maze/amazeing-gallery/archive/refs/heads/master.zip). Then, in the
+[amazeing](https://amazeing-maze.github.io/amazeing/) desktop app:
 
 - **Maze:** **File ▸ Open…**, or drop it on the window. To list the whole folder: **File → Library → Mazes…**, type its
   path in **Folder** and press `Enter`.

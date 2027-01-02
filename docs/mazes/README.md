@@ -2,10 +2,10 @@
 
 [Back to the gallery](../../README.md) · [Themes](../themes/README.md) · [Micromouse maps](../mms/README.md) · [Experiments](../experiments/README.md)
 
-Open one in [amazeing](https://github.com/amazeing-maze/amazeing#readme) with **File ▸ Open…**, or drop it on the window. The web app
+Open one in [amazeing](https://amazeing-maze.github.io/amazeing/) with **File ▸ Open…**, or drop it on the window. The web app
 opens them too.
 
-The name leads to the file: choose **Download raw file** there.
+The name leads to the file: on GitHub choose **Download raw file** there, on the site save it.
 
 <!-- gallery: start, written by cargo gallery -->
 

@@ -64,7 +64,7 @@ for pair in maze:mazes theme:themes experiment:experiments; do
         if [ ! -e "$file" ]; then
             wrong "$file" "bundled in amazeing, but missing here"
         elif ! cmp -s "$own" "$file"; then
-            wrong "$file" "bundled in amazeing: propose the change there, at https://github.com/amazeing-maze/amazeing"
+            wrong "$file" "bundled in amazeing: open an issue instead, at https://github.com/amazeing-maze/amazeing-gallery/issues"
         fi
     done
 done

@@ -5,7 +5,7 @@
 Text maps of rooms and walls. Open one with **File ▸ Open…**, or drop it on the window; the start and the goal are already
 picked.
 
-The name leads to the file: choose **Download raw file** there.
+The name leads to the file: on GitHub choose **Download raw file** there, on the site save it.
 
 <!-- gallery: start, written by cargo gallery -->
 
